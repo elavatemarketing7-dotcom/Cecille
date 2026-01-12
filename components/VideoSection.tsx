@@ -14,6 +14,8 @@ const VideoSection: React.FC = () => {
             muted 
             loop 
             playsInline
+            preload="auto"
+            style={{ pointerEvents: 'none' }}
           >
             <source src="https://i.imgur.com/g1pC0oK.mp4" type="video/mp4" />
             Seu navegador não suporta vídeos.
