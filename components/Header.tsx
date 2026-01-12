@@ -13,21 +13,32 @@ const Header: React.FC = () => {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      const headerOffset = 70;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
     }
   };
 
   return (
-    <div className="fixed top-0 left-0 w-full z-40 bg-black bg-opacity-80 backdrop-blur-md border-b border-zinc-800">
-      <div className="overflow-hidden h-12 flex items-center">
-        <div className="animate-marquee whitespace-nowrap">
-          {[...Array(2)].map((_, i) => (
-            <div key={i} className="flex gap-8 px-4">
+    <nav className="fixed top-0 left-0 w-full z-[100] bg-black/90 backdrop-blur-xl border-b border-emerald-500/20 shadow-lg">
+      <div className="overflow-hidden h-14 flex items-center group">
+        <div className="animate-marquee whitespace-nowrap flex items-center hover:[animation-play-state:paused]">
+          {[...Array(3)].map((_, i) => (
+            <div key={i} className="flex gap-10 px-5">
               {links.map((link) => (
                 <button
-                  key={link.id}
-                  onClick={() => scrollToSection(link.id)}
-                  className="text-xs font-semibold uppercase tracking-widest text-emerald-400 hover:text-white transition-colors"
+                  key={`${i}-${link.id}`}
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(link.id);
+                  }}
+                  className="text-[10px] font-black uppercase tracking-[0.25em] text-emerald-500/80 hover:text-white transition-all cursor-pointer py-2 px-1 hover:scale-110 active:scale-95 whitespace-nowrap"
                 >
                   {link.label}
                 </button>
@@ -36,7 +47,7 @@ const Header: React.FC = () => {
           ))}
         </div>
       </div>
-    </div>
+    </nav>
   );
 };
 

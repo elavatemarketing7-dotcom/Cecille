@@ -9,11 +9,14 @@ interface ResultPageProps {
 }
 
 const ResultPage: React.FC<ResultPageProps> = ({ answers, expert, onContinue }) => {
-  const handleSendWhatsApp = () => {
+  const getWhatsAppUrl = (isStandard = false) => {
+    if (isStandard) return expert.whatsapp;
+    
     const text = encodeURIComponent(
       `Olá ${expert.name}! Fiz minha avaliação no site e fui aprovada como perfil ideal.\n\nMinhas respostas:\n1. ${answers[0]}\n2. ${answers[1]}\n3. ${answers[2]}\n4. ${answers[3]}\n\nGostaria de agendar uma consulta!`
     );
-    window.location.href = `${expert.whatsapp}&text=${text}`;
+    // Como expert.whatsapp já contém o número e o parâmetro phone, usamos &text
+    return `${expert.whatsapp}&text=${text}`;
   };
 
   return (
@@ -44,19 +47,23 @@ const ResultPage: React.FC<ResultPageProps> = ({ answers, expert, onContinue }) 
         </div>
 
         <div className="flex flex-col gap-2 sm:gap-3 pt-2">
-          <button 
-            onClick={handleSendWhatsApp}
-            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)] btn-pulse text-base sm:text-lg"
+          <a 
+            href={getWhatsAppUrl(false)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)] btn-pulse text-base sm:text-lg block"
           >
-            Enviar minha avaliação
-          </button>
+            1. Enviar minha avaliação a DRA
+          </a>
           
-          <button 
-            onClick={() => window.location.href = expert.whatsapp}
-            className="bg-zinc-800/80 hover:bg-zinc-700 text-emerald-400 font-semibold py-3 px-6 rounded-xl border border-emerald-500/20 transition-all text-sm sm:text-base"
+          <a 
+            href={getWhatsAppUrl(true)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-zinc-800/80 hover:bg-zinc-700 text-emerald-400 font-semibold py-3 px-6 rounded-xl border border-emerald-500/20 transition-all text-sm sm:text-base block"
           >
             2. Chamar no WhatsApp sem compromisso
-          </button>
+          </a>
 
           <button 
             onClick={onContinue}

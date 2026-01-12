@@ -13,7 +13,8 @@ const App: React.FC = () => {
     name: 'Cecille',
     profession: 'Tatuadora',
     location: 'Santos, SP',
-    whatsapp: 'https://api.whatsapp.com/send/?phone=13991515653&text&type=phone_number&app_absent=0',
+    // Formato mais compatível para redirecionamento direto
+    whatsapp: 'https://api.whatsapp.com/send?phone=5513991515653',
     instagram: 'https://www.instagram.com/cecille.tattoo/',
   };
 
@@ -55,6 +56,8 @@ const App: React.FC = () => {
             </button>
             <a 
               href={expert.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-emerald-400 font-medium underline py-2"
             >
               Mandar mensagem no WhatsApp
